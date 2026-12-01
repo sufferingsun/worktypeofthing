@@ -1,6 +1,7 @@
 <?php
+require __DIR__ . '/session_bootstrap.php';
 session_start();
-require __DIR__ . '/config.php';
+require __DIR__ . '/lang.php';
 
 $isLoggedIn = isset($_SESSION['user_id']);
 $role = $_SESSION['role'] ?? null;
@@ -34,8 +35,8 @@ $latestResumes = $stmt->fetchAll();
 	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="forms.css" />
 </head>
-<body>
-    <h1>Добро пожаловать!</h1>
+<body class="<?= current_theme_class() ?>">
+    <h1><?= t('welcome') ?></h1>
 
     <div>
         <?php if ($isLoggedIn): ?>

@@ -1,8 +1,6 @@
 <?php
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require __DIR__ . '/session_bootstrap.php';
 session_start();
-require __DIR__ . '/config.php';
 require __DIR__ . '/search_helpers.php';
 
 $isJobseeker = isset($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'jobseeker';
@@ -54,7 +52,7 @@ unset($_SESSION['apply_message']);
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="<?= current_theme_class() ?>">
     <h1>Все вакансии</h1>
     
     <form method="GET">

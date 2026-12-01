@@ -1,0 +1,3 @@
+uploads/resumes/*
+!uploads/resumes/.htaccess
+!uploads/resumes/.gitkeep

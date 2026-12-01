@@ -1,6 +1,6 @@
 <?php
+require __DIR__ . '/session_bootstrap.php';
 session_start();
-require __DIR__ . '/config.php';
 
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'jobseeker') {
     die("Доступ запрещен. Откликаться могут только соискатели.");

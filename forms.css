@@ -176,3 +176,27 @@ div.gotoanother{
     color: var(--deeplydarkviolet);
     width: auto;
 }
+
+
+
+body.theme-dark {
+    --naivegreen: #1e1e24;
+    --dustbiege: #c0c0c0;
+    --biege: #2b2b33;
+    --deeplydarkviolet: #e0e0e8;
+    --orahgered: #c96f4f;
+    --lightgreen: #4a4a55;
+    background-color: var(--naivegreen);
+    color: var(--dustbiege);
+}
+body.theme-dark h1 { color: var(--deeplydarkviolet); }
+body.theme-dark p { color: var(--deeplydarkviolet); }
+body.theme-dark input,
+body.theme-dark textarea {
+    background: var(--biege);
+    color: var(--deeplydarkviolet);
+    border-color: var(--deeplydarkviolet);
+}
+body.theme-dark form { background: var(--orahgered); }
+body.theme-dark a:link { color: var(--orahgered); }
+body.theme-dark a:visited { color: var(--orahgered); }

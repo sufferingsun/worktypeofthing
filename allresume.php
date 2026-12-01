@@ -1,6 +1,6 @@
 <?php
+require __DIR__ . '/session_bootstrap.php';
 session_start();
-require __DIR__ . '/config.php';
 require __DIR__ . '/search_helpers.php';
 
 $q = trim($_GET['q'] ?? '');
@@ -37,7 +37,7 @@ $resumes = $stmt->fetchAll();
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="<?= current_theme_class() ?>">
     <h1>Все резюме</h1>
     
     <form method="GET">

@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/session_bootstrap.php';
 session_start();
 
 $_SESSION = [];

@@ -1,6 +1,6 @@
 <?php
+require __DIR__ . '/session_bootstrap.php';
 session_start();
-require __DIR__ . '/config.php';
 
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'employer') {
     die("Доступ запрещен. Вы должны быть работодателем.");
@@ -69,7 +69,7 @@ $valSalary = htmlspecialchars($vacancy['salary'] ?? '', ENT_QUOTES, 'UTF-8');
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="<?= current_theme_class() ?>">
     <h1>Редактировать вакансию</h1>
     <?= $message ?>
     <form method="POST">

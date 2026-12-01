@@ -1,6 +1,6 @@
 <?php
-    session_start();
-    require __DIR__ . '/config.php'; 
+require __DIR__ . '/session_bootstrap.php'; 
+session_start();
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = is_string($_POST['username'] ?? null)
@@ -39,7 +39,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="<?= current_theme_class() ?>">
 	<form method="post" action="" name="signin-form">
 		<div class="form-element">
 			<label for="signin-username">Имя пользователя</label>

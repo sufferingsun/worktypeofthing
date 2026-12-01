@@ -1,6 +1,6 @@
 <?php
+require __DIR__ . '/session_bootstrap.php';
 session_start();
-require __DIR__ . '/config.php';
 
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'employer') {
     die("Доступ запрещен. Вы должны быть работодателем.");
@@ -10,15 +10,17 @@ $userId = (int) $_SESSION['user_id'];
 
 $stmt = $connection->prepare(
     "SELECT a.id AS app_id, a.created_at,
-            v.title AS vacancy_title,
-            u.username AS seeker_name, u.email AS seeker_email,
-            r.title AS resume_title, r.experience, r.skills
-     FROM applications a
-     JOIN vacancies v ON a.vacancy_id = v.id
-     JOIN users u ON a.user_id = u.id
-     LEFT JOIN resumes r ON r.user_id = u.id
-     WHERE v.user_id = :user_id
-     ORDER BY a.id DESC"
+        v.title AS vacancy_title,
+        u.username AS seeker_name, u.email AS seeker_email,
+        r.title AS resume_title, r.experience, r.skills,
+        r.id AS resume_id, rf.original_name AS pdf_name
+    FROM applications a
+    JOIN vacancies v ON a.vacancy_id = v.id
+    JOIN users u ON a.user_id = u.id
+    LEFT JOIN resumes r ON r.user_id = u.id
+    LEFT JOIN resume_files rf ON rf.resume_id = r.id
+    WHERE v.user_id = :user_id
+    ORDER BY a.id DESC"
     );
 $stmt->execute(['user_id' => $userId]);
 $apps = $stmt->fetchAll();
@@ -31,7 +33,7 @@ $apps = $stmt->fetchAll();
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="<?= current_theme_class() ?>">
     <h1>Отклики на мои вакансии</h1>
 
     <?php if (empty($apps)): ?>
@@ -47,6 +49,10 @@ $apps = $stmt->fetchAll();
                     <p><strong>Резюме:</strong> <?= htmlspecialchars($app['resume_title'], ENT_QUOTES, 'UTF-8') ?></p>
                     <p><strong>Опыт:</strong> <?= nl2br(htmlspecialchars($app['experience'], ENT_QUOTES, 'UTF-8')) ?></p>
                     <p><strong>Навыки:</strong> <?= nl2br(htmlspecialchars($app['skills'], ENT_QUOTES, 'UTF-8')) ?></p>
+                    
+                    <?php if ($app['pdf_name']): ?>
+    					<p><a href="download_pdf.php?resume_id=<?= (int) $app['resume_id'] ?>"> Скачать PDF-резюме </a></p>
+					<?php endif; ?>
                 <?php else: ?>
                     <p>Резюме не найдено.</p>
                 <?php endif; ?>

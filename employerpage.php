@@ -1,6 +1,6 @@
 <?php
+require __DIR__ . '/session_bootstrap.php';
 session_start();
-require __DIR__ . '/config.php';
 
 // Проверка: только работодатель может создавать вакансии
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'employer') {
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="<?= current_theme_class() ?>">
     <h1>Создать вакансию</h1>
     <form method="POST">
         <div class="form-element">
