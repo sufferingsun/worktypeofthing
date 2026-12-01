@@ -1,0 +1,178 @@
+@charset "UTF-8";
+
+
+/*Цвета*/
+:root {
+--naivegreen: #7c8977;
+--dustbiege: #a2a08b;
+--biege: #f2e6bc;
+--deeplydarkviolet: #322634;
+--orahgered: #964e38;
+--lightgreen: #bbbdb2;
+}
+
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+body {
+	margin: 50px auto;
+	text-align: center;
+	width: 800px;
+	max-width: 100%;
+	background-color: var(--naivegreen);
+}
+h1 {
+	font-family: "Press Start 2P", system-ui;
+	font-size: 2rem;
+	text-transform: uppercase;
+	color: var(--deeplydarkviolet);
+}
+p {
+	font-family: "DotGothic16", sans-serif;
+	font-size: 1.5rem;
+}
+label {
+	width: 400px;
+	display: inline-block;
+	text-align: center;
+	font-size: 1.5rem;
+	font-family: "DotGothic16", sans-serif;
+	margin-bottom: 5px;
+}
+input {
+	border: 10px solid var(--deeplydarkviolet);
+	border-radius: 20px;
+	font-size: 1.5rem;
+	font-weight: 100;
+	font-family: "DotGothic16", sans-serif;
+	padding: 10px;
+	max-width: 100%;
+	background: var(--biege);
+}
+form {
+	margin: 25px auto;
+	padding: 20px;
+	border: 10px solid var(--deeplydarkviolet);
+	border-radius: 20px;
+	width: 700px;
+	max-width: 100%;
+	background: var(--biege);
+}
+div.form-element {
+	margin: 20px 0;
+}
+
+a:link {
+	color:var(--biege);
+}
+
+a:visited {
+	color: var(--deeplydarkviolet);
+}
+
+a:focus {
+	color: var(--orahgered);
+}
+
+a:hover {
+	color: var(--orahgered);
+}
+
+a:active {
+	color: var(--orahgered);
+}
+button {
+	padding: 10px;
+	font-size: 1.5rem;
+	font-family: "DotGothic16", sans-serif;
+	font-weight: 100;
+	background: var(--orahgered);
+	color: var(--biege);
+	border: 10px solid var(--deeplydarkviolet);
+	border-radius: 20px;
+}
+p.success,
+p.error {
+	color: white;
+	font-family: "Press Start 2P", system-ui;
+	background: var(--naivegreen);
+	display: inline-block;
+	padding: 10px 10px;
+	font-size: 1.2rem;
+	color: var(--biege);
+	border-radius: 20px;
+	border: 10px solid var(--deeplydarkviolet);
+	
+}
+p.error {
+	background: var(--orahgered);
+}
+div.gotoanother{
+	background: var(--biege);
+	margin: 50px;
+	border-radius: 20px;
+	border: 10px solid var(--deeplydarkviolet);
+}
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color:var(--orahgered);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 10px solid var(--deeplydarkviolet);
+    font-family: "DotGothic16", sans-serif;
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--deeplydarkviolet);
+    text-decoration: none;
+    border: 10px solid var(--orahgered);
+}
+.radio-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 15px 0;
+}
+.radio-group input[type="radio"] {
+    appearance: none; /* Убираем стандартную точку */
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--dustbiege); /* Цвет обводки */
+    border-radius: 50%; /* Делаем круг */
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    background-color: white;
+    transition: all 0.2s ease;
+}
+.radio-group input[type="radio"]:hover {
+    border-color: var(--naivegreen);
+}
+.radio-group input[type="radio"]:checked {
+    border-color: var(--naivegreen);
+}
+.radio-group input[type="radio"]:checked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background-color: var(--naivegreen);
+    border-radius: 50%;
+}
+.radio-group label {
+    font-family: "DotGothic16", sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--deeplydarkviolet);
+    width: auto;
+}
