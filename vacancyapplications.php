@@ -38,7 +38,7 @@ $apps = $stmt->fetchAll();
         <p>Пока никто не откликнулся на ваши вакансии.</p>
     <?php else: ?>
         <?php foreach ($apps as $app): ?>
-            <div>
+            <div class="vacansi">
                 <h3>Вакансия: <?= htmlspecialchars($app['vacancy_title'], ENT_QUOTES, 'UTF-8') ?></h3>
                 <p><strong>Соискатель:</strong> <?= htmlspecialchars($app['seeker_name'], ENT_QUOTES, 'UTF-8') ?>
                    (<?= htmlspecialchars($app['seeker_email'], ENT_QUOTES, 'UTF-8') ?>)</p>

@@ -18,27 +18,41 @@ $role = $_SESSION['role'] ?? 'jobseeker';
 	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-    <h1>Личный кабинет</h1>
-    <p>Здравствуйте, <strong><?= $username ?></strong>! 
-       (<?= $role === 'employer' ? 'Работодатель' : 'Соискатель' ?>)</p>
-
+<div class="top">
+	<h1>Личный кабинет</h1>
+	<br>
+    <p>Здравствуйте, <strong><?= $username ?></strong>! (<?= $role === 'employer' ? 'Работодатель' : 'Соискатель' ?>)</p>
+</div>
+    
     <div>
-        
         <?php if ($role === 'jobseeker'): ?>
             <!-- Соискатель -->
-            <a href="jobseekerpage.php">Моё резюме</a>
-            <a href="loginout.php">Выйти из аккаунта</a>
-            <a href="alljobs.php">Смотреть все вакансии</a>
-            <a href="myapplications.php">Мои отклики</a>
-            <a href="index.php">На главную</a>
+            <div class = "privatelist">
+            	<a class="btn" href="jobseekerpage.php">Моё резюме</a>
+            	<br>
+            	<a class="btn" href="index.php">На главную</a>
+            	<br>
+            	<a class="btn" href="alljobs.php">Смотреть все вакансии</a>
+            	<br>
+            	<a class="btn" href="myapplications.php">Мои отклики</a>
+            	<br>
+            	<a class="btn" href="loginout.php">Выйти из аккаунта</a>
+            </div>
         <?php else: ?>
             <!-- Работодатель -->
-            <a href="employerpage.php">Создать вакансию</a>
-            <a href="loginout.php">Выйти из аккаунта</a>
-            <a href="myvacancies.php">Мои вакансии</a>
-            <a href="allresume.php">Смотреть все резюме</a>
-            <a href="vacancyapplications.php">Отклики на мои вакансии</a>
-            <a href="index.php">На главную</a>
+            <div class = "privatelist">
+            	<a class="btn" href="employerpage.php">Создать вакансию</a>
+            	<br>
+            	<a class="btn" href="index.php">На главную</a>
+            	<br>
+            	<a class="btn" href="myvacancies.php">Мои вакансии</a>
+            	<br>
+            	<a class="btn" href="allresume.php">Смотреть все резюме</a>
+            	<br>
+            	<a class="btn" href="vacancyapplications.php">Отклики на мои вакансии</a>
+            	<br>
+            	<a class="btn" href="loginout.php">Выйти из аккаунта</a>
+            </div>
         <?php endif; ?>
 
     </div>

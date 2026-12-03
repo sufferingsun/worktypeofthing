@@ -36,6 +36,7 @@ $latestResumes = $stmt->fetchAll();
 </head>
 <body>
     <h1>Добро пожаловать!</h1>
+    <br>
 
     <div>
         <?php if ($isLoggedIn): ?>
@@ -51,6 +52,7 @@ $latestResumes = $stmt->fetchAll();
             </a>
         <?php endif; ?>
     </div>
+    <br>
 
     <hr>
 
@@ -69,7 +71,7 @@ $latestResumes = $stmt->fetchAll();
                 </li>
             <?php endforeach; ?>
         </ul>
-        <p><a href="alljobs.php">Смотреть все вакансии →</a></p>
+        <p><a class="btn" href="alljobs.php">Смотреть все вакансии</a></p>
     <?php endif; ?>
 
     <hr>
@@ -86,7 +88,7 @@ $latestResumes = $stmt->fetchAll();
                 </li>
             <?php endforeach; ?>
         </ul>
-        <p><a href="allresume.php">Смотреть все резюме →</a></p>
+        <p><a class="btn" href="allresume.php">Смотреть все резюме</a></p>
     <?php endif; ?>
 
 </body>

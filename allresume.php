@@ -57,12 +57,12 @@ $resumes = $stmt->fetchAll();
         <p>Пока нет ни одного резюме.</p>
     <?php else: ?>
         <?php foreach ($resumes as $resume): ?>
-            <div>
+            <div class="vacansi">
                 <h3><?= htmlspecialchars($resume['title'], ENT_QUOTES, 'UTF-8') ?></h3>
                 <p><strong>Опыт работы:</strong> <?= nl2br(htmlspecialchars($resume['experience'], ENT_QUOTES, 'UTF-8')) ?></p>
                 <p><strong>Навыки:</strong> <?= nl2br(htmlspecialchars($resume['skills'], ENT_QUOTES, 'UTF-8')) ?></p>
                 <p>
-                    Соискатель: <?= htmlspecialchars($resume['username'], ENT_QUOTES, 'UTF-8') ?> 
+                    <strong>Соискатель:</strong> <?= htmlspecialchars($resume['username'], ENT_QUOTES, 'UTF-8') ?> 
                     (<?= htmlspecialchars($resume['email'], ENT_QUOTES, 'UTF-8') ?>)
                 </p>
             </div>
@@ -70,5 +70,6 @@ $resumes = $stmt->fetchAll();
     <?php endif; ?>
 
     <p><a href="private.php">Вернуться в личный кабинет</a></p>
+    <p><a href="index.php">Вернуться на главную</a></p>
 </body>
 </html>

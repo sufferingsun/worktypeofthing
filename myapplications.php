@@ -56,7 +56,7 @@ $apps = $stmt->fetchAll();
         <p><a href="alljobs.php">Смотреть все вакансии</a></p>
     <?php else: ?>
         <?php foreach ($apps as $app): ?>
-            <div>
+            <div class="vacansi">
                 <h3><?= htmlspecialchars($app['title'], ENT_QUOTES, 'UTF-8') ?></h3>
                 <p><strong>Описание:</strong> <?= nl2br(htmlspecialchars($app['description'], ENT_QUOTES, 'UTF-8')) ?></p>
                 <?php if ($app['salary']): ?>

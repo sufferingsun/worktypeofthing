@@ -29,6 +29,20 @@ h1 {
 	text-transform: uppercase;
 	color: var(--deeplydarkviolet);
 }
+h2 {
+	font-family: "Press Start 2P", system-ui;
+	font-size: 1.5rem;
+	text-transform: uppercase;
+	color: var(--deeplydarkviolet);
+	margin: 20px;
+}
+h3 {
+	font-family: "Press Start 2P", system-ui;
+	font-size: 1rem;
+	text-transform: uppercase;
+	color: var(--deeplydarkviolet);
+	margin: 20px;
+}
 p {
 	font-family: "DotGothic16", sans-serif;
 	font-size: 1.5rem;
@@ -126,6 +140,7 @@ div.gotoanother{
     font-family: "DotGothic16", sans-serif;
     font-size: 1.1rem;
     transition: background-color 0.2s;
+    margin: 10px
 }
 
 .btn:hover {
@@ -140,12 +155,12 @@ div.gotoanother{
     margin: 15px 0;
 }
 .radio-group input[type="radio"] {
-    appearance: none; /* Убираем стандартную точку */
+    appearance: none;
     -webkit-appearance: none;
     width: 24px;
     height: 24px;
-    border: 2px solid var(--dustbiege); /* Цвет обводки */
-    border-radius: 50%; /* Делаем круг */
+    border: 2px solid var(--dustbiege);
+    border-radius: 50%;
     outline: none;
     cursor: pointer;
     position: relative;
@@ -175,4 +190,41 @@ div.gotoanother{
     cursor: pointer;
     color: var(--deeplydarkviolet);
     width: auto;
+}
+
+div.privatelist {
+	background: var(--biege);
+	padding: 40px;
+	margin: 10px;
+	border-radius: 20px;
+	border: 10px solid var(--deeplydarkviolet);
+}
+
+div.top {
+	background: var(--biege);
+	padding: 40px;
+	margin: 10px;
+	border-radius: 20px;
+	border: 10px solid var(--deeplydarkviolet);
+}
+
+ul {
+  list-style-type: "";
+}
+
+li {
+	margin: 10px;
+	wight: 300px;
+	padding: 30px;
+	background: var(--biege);
+	border-radius: 20px;
+	border: 10px solid var(--deeplydarkviolet);
+}
+
+div.vacansi{
+	margin: 10px;
+	padding: 30px;
+	background: var(--biege);
+	border-radius: 20px;
+	border: 10px solid var(--deeplydarkviolet);
 }

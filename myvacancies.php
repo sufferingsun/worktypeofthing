@@ -50,7 +50,7 @@ $vacancies = $stmt->fetchAll();
         <p><a href="employerpage.php">Создать вакансию</a></p>
     <?php else: ?>
         <?php foreach ($vacancies as $vacancy): ?>
-            <div>
+            <div class="vacansi">
                 <h3><?= htmlspecialchars($vacancy['title'], ENT_QUOTES, 'UTF-8') ?></h3>
                 <p><strong>Описание:</strong> <?= nl2br(htmlspecialchars($vacancy['description'], ENT_QUOTES, 'UTF-8')) ?></p>
                 <?php if ($vacancy['salary']): ?>

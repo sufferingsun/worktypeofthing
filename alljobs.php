@@ -81,13 +81,13 @@ unset($_SESSION['apply_message']);
         <p>Пока нет ни одной вакансии.</p>
     <?php else: ?>
         <?php foreach ($vacancies as $vacancy): ?>
-            <div>
+            <div class="vacansi">
                 <h3><?= htmlspecialchars($vacancy['title'], ENT_QUOTES, 'UTF-8') ?></h3>
                 <p><strong>Описание:</strong> <?= nl2br(htmlspecialchars($vacancy['description'], ENT_QUOTES, 'UTF-8')) ?></p>
                 <?php if ($vacancy['salary']): ?>
                     <p><strong>Зарплата:</strong> <?= htmlspecialchars($vacancy['salary'], ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endif; ?>
-                <p>Работодатель: <?= htmlspecialchars($vacancy['username'], ENT_QUOTES, 'UTF-8') ?></p>
+                <p><strong>Работодатель:</strong> <?= htmlspecialchars($vacancy['username'], ENT_QUOTES, 'UTF-8') ?></p>
 
                 <?php if ($isJobseeker): ?>
                     <?php if (in_array((int) $vacancy['id'], $appliedIds, true)): ?>
@@ -107,5 +107,6 @@ unset($_SESSION['apply_message']);
     <?php endif; ?>
 
     <p><a href="private.php">Вернуться в личный кабинет</a></p>
+    <p><a href="index.php">Вернуться на главную</a></p>
 </body>
 </html>
