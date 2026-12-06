@@ -1,4 +1,7 @@
 <?php
+function like_escape(string $s): string {
+    return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $s);
+}
 //users
 function user_find_by_username(PDO $db, string $u): ?array {
     $st = $db->prepare('SELECT id, username, password, role FROM users WHERE username = ? LIMIT 1');
