@@ -227,4 +227,7 @@ div.vacansi{
 	background: var(--biege);
 	border-radius: 20px;
 	border: 10px solid var(--deeplydarkviolet);
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	word-break: break-word; 
 }
